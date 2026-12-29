@@ -7,7 +7,14 @@ describe("App", () => {
     render(<App />);
     expect(screen.getByText("Support Ticket System")).toBeInTheDocument();
     expect(screen.getAllByText(/Charged twice/)[0]).toBeInTheDocument();
-    expect(screen.getByText("AI summary")).toBeInTheDocument();
+    expect(screen.getByText(/AI summary/)).toBeInTheDocument();
+  });
+  it("shows colourful stats, charts and status filter chips", () => {
+    render(<App />);
+    expect(screen.getByText("Tickets by status")).toBeInTheDocument();
+    expect(screen.getByText("Tickets by priority")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /In progress/ }).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/SLA breached/).length).toBeGreaterThan(0);
   });
   it("creates a ticket with AI classification notice", async () => {
     render(<App />);

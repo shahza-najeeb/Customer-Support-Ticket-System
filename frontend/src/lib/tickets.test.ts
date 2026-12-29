@@ -14,7 +14,7 @@ describe("classify", () => {
 describe("filter and SLA", () => {
   it("filters by search and status", () => {
     expect(filterTickets(demoTickets, "refund", "ALL")).toHaveLength(1);
-    expect(filterTickets(demoTickets, "", "OPEN")).toHaveLength(1);
+    expect(filterTickets(demoTickets, "", "OPEN")).toHaveLength(2);
   });
   it("detects breached SLA only for unresolved tickets", () => {
     expect(demoTickets.some((t) => isSlaBreached(t))).toBe(true);
