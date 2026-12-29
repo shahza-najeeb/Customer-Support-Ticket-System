@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: customer-support-ticket-system
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tickets}
+    username: ${DB_USERNAME:tickets}
+    password: ${DB_PASSWORD:tickets}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+server:
+  port: ${PORT:8080}
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-secret-key-at-least-32-chars}
+    expiry-ms: 86400000
+  ai:
+    llm-enabled: ${AI_LLM_ENABLED:false}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
